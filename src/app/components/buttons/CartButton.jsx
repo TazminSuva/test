@@ -8,7 +8,7 @@ const CartButton = ({food}) => {
     const handleadd2Cart=()=>{
       addToCart(food);
       setIncart(true);
-    }
+    } 
     return (
         <button
             onClick={ handleadd2Cart }

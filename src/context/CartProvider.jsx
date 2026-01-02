@@ -1,22 +1,21 @@
 "use client";
-import React, { createContext, useState } from "react";
+import React, { createContext, useContext, useState } from "react";
 
-export const CartContext = createContext(null);
+const CartContext = createContext(null);
+
+// Custom hook
+export const useCart = () => useContext(CartContext);
 
 const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
 
+  // Add to cart
   const addToCart = (item) => {
-    setCart((prev) => [item, ...prev]);
-  };
-
-  const cartInfo = {
-    cart,
-    addToCart,
+    setCart((prev) => [...prev, item]); // প্রতিটি ক্লিক নতুন item add করবে
   };
 
   return (
-    <CartContext.Provider value={cartInfo}>
+    <CartContext.Provider value={{ cart, addToCart }}>
       {children}
     </CartContext.Provider>
   );

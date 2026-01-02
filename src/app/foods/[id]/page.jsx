@@ -13,7 +13,7 @@ const getSingleFood = async (id) => {
 };
 
 const FoodPage = async ({ params }) => {
-  const { id } = params; // ✅ await লাগবে না
+  const { id } = params; 
 
   const food = await getSingleFood(id);
 

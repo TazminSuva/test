@@ -1,44 +1,53 @@
 "use client";
-import CartItem from "@/app/foods/CartItem";
-import Image from "next/image";
+
+import React from "react";
+import { useCart } from "../../../context/CartProvider"; // Ensure path ঠিক আছে
 import Link from "next/link";
-//import { CartItem } from "@/app/foods/CartItem";
 
 const FoodCard = ({ food }) => {
   const { addToCart } = useCart();
 
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden flex flex-col">
-      <div className="relative w-full h-[180px]">
-        <Image
-          src={food.image || "/placeholder-food.jpg"}
+    <div className="bg-white rounded-xl shadow-md overflow-hidden max-w-sm">
+      {/* Image */}
+      <div className="w-full h-48 overflow-hidden">
+        <img
+          src={food.foodImg}
           alt={food.title}
-          fill
-          className="object-cover"
+          className="w-full h-full object-cover"
         />
       </div>
 
-      <div className="p-4 flex flex-col flex-1 space-y-2">
-        <h3 className="font-bold">{food.title}</h3>
-        <p>৳ {food.price}</p>
+      {/* Info */}
+      <div className="p-4 space-y-2">
+        <h3 className="text-xl font-semibold">{food.title}</h3>
+        <p className="text-gray-600">Category: {food.category}</p>
+        <p className="text-green-600 font-bold text-lg">৳ {food.price}</p>
+      </div>
 
-        <div className="mt-auto flex gap-2">
-          {/* ✅ Add to Cart */}
-          <button
-            onClick={() => CartItem(food)}
-            className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-white py-2 rounded-lg"
+      {/* Buttons */}
+      <div className="p-4 flex gap-2">
+        {food.video && (
+          <a
+            href={food.video}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 bg-red-600 text-white py-2 rounded-lg text-center hover:bg-red-700"
           >
-            Add to Cart
-          </button>
+            Watch Video
+          </a>
+        )}
 
-          {/* ✅ View Details */}
-          <Link
-            href={`/foods/${food._id || food.id}`}
-            className="flex-1 border border-gray-300 hover:bg-gray-100 text-center py-2 rounded-lg"
-          >
-            View Details
-          </Link>
-        </div>
+        <button
+          onClick={() => addToCart(food)}
+          className="flex-1 bg-green-600 text-white py-2 rounded-lg hover:bg-green-700"
+        >
+          Add to Cart
+        </button>
+
+         <Link href={`/foods/${food.id}`} className="flex-1 bg-blue-600 text-white py-2 rounded-lg text-center hover:bg-blue-700">
+          View Details
+        </Link>
       </div>
     </div>
   );
